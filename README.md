@@ -1,31 +1,13 @@
 # whale-wallet-tracker
 
-Dune Analytics queries tracking large wallets on Aave and Uniswap — deposit behavior, swap volume, cross-protocol activity, and daily movement patterns.
+Dune Analytics queries for tracking large wallets on Aave and Uniswap: deposit behavior, swap volume, cross protocol activity and daily movement patterns.
 
 Live dashboard: https://dune.com/harshit_dabra/whale-wallet-tracker
 
 ## Queries
 
-**01_aave_whale_depositors.sql** — top 50 wallets by Aave V2 deposit count over the past year. Pulls `onBehalfOf`, deposit count, tokens used, and first/last activity.
+`01_aave_whale_depositors.sql` finds the top 50 wallets by Aave V2 deposit count over the past year, along with the tokens they used and when they were first and last active. `02_uniswap_whale_swappers.sql` looks at the top 50 wallets by USD volume on Uniswap over a 90 day window, filtering for trades above $10k. `03_wallet_clustering.sql` finds wallets active on both protocols and labels them by activity tier: hyper active, high frequency, regular, or occasional. `04_daily_whale_activity.sql` tracks the daily count of unique whale wallets and total volume for Uniswap trades over $100k.
 
-**02_uniswap_whale_swappers.sql** — top 50 wallets by total USD volume on Uniswap (Ethereum), 90-day window, trades above $10k only.
+Built on `aave_v2_ethereum.LendingPool_evt_Deposit` and Dune's `dex.trades` spellbook.
 
-**03_wallet_clustering.sql** — wallets active on both Aave and Uniswap, labeled by activity tier (Hyper Active / High Frequency / Regular / Occasional).
-
-**04_daily_whale_activity.sql** — daily aggregate of unique whale wallets and total volume for Uniswap trades over $100k.
-
-## Tables used
-
-- `aave_v2_ethereum.LendingPool_evt_Deposit`
-- `dex.trades` (Dune spellbook)
-
-## Numbers
-
-- Aave query: 365-day window, min 5 deposits
-- Uniswap query: 90-day window, trades >$10k, min 5 swaps
-- Clustering: inner join on both protocols
-- Daily timeline: trades >$100k only
-
-## Running locally
-
-Paste any query into the Dune editor, hit run. No parameters needed.
+To run it yourself, paste any of the queries into the Dune editor, no parameters needed.
